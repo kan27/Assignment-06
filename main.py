@@ -18,22 +18,14 @@ def shortest_shortest_path(graph, source):
 
     while pq:
         weight, edges, node = heappop(pq)
-
-        # Skip outdated priority-queue entries.
         if distances.get(node) != (weight, edges):
             continue
-
         for neighbor, edge_weight in graph[node]:
             candidate = (weight + edge_weight, edges + 1)
-
-            # Compare weight first, then number of edges.
             if (neighbor not in distances
                     or candidate < distances[neighbor]):
                 distances[neighbor] = candidate
-                heappush(
-                    pq,
-                    (candidate[0], candidate[1], neighbor)
-                )
+                heappush(pq, (candidate[0], candidate[1], neighbor))
     return distances
     pass
 
